@@ -43,7 +43,8 @@ CREATE TABLE products (
 
     PRIMARY KEY (id),
     CONSTRAINT fk_products_categories
-        FOREIGN KEY (category_id) REFERENCES categories(id)
+        FOREIGN KEY (category_id) REFERENCES categories(id),
+    INDEX idx_product_name (product_name)
 );
 
 CREATE TABLE order_details (
