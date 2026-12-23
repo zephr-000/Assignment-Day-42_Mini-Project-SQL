@@ -42,6 +42,7 @@ CREATE TABLE products (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT NULL
         ON UPDATE CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP,
 
     PRIMARY KEY (id),
     CONSTRAINT fk_products_categories
