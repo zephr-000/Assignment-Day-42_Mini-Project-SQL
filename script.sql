@@ -40,11 +40,13 @@ CREATE TABLE products (
     price BIGINT UNSIGNED NOT NULL,
     quantity INT UNSIGNED NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT NULL
+        ON UPDATE CURRENT_TIMESTAMP,
 
     PRIMARY KEY (id),
     CONSTRAINT fk_products_categories
         FOREIGN KEY (category_id) REFERENCES categories(id),
-    INDEX idx_product_name (product_name)
+    INDEX idx_category_price (category_id, price)
 );
 
 CREATE TABLE order_details (
